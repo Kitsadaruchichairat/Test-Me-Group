@@ -1,0 +1,648 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Kanit', sans-serif;
+  background-color: #f8f8f8;
+}
+body::after {
+  content: "";
+  background-image: url('./public/surya 1.svg');
+  background-repeat: no-repeat;
+  background-position: bottom right;
+  background-size: 400px; 
+  opacity: 0.1; 
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; 
+  pointer-events: none; /* เพื่อไม่ให้ขวางการคลิกปุ่มต่างๆ ในหน้าเว็บ */
+}
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* --- 2. Header --- */
+.header-main {
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  padding: 10px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.main-logo {
+  height: 45px;
+  width: auto;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #f1f1f1;
+  border-radius: 8px;
+  padding: 5px 12px;
+}
+
+.search-box input {
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 150px;
+  font-size: 14px;
+}
+
+.search-icon { width: 18px; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.nav-btn:hover {
+  color: #000 !important; /* เปลี่ยนเป็นสีดำสนิทเมื่อ hover */
+}
+.nav-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: #807f7f;
+}
+
+.divider-v {
+  width: 1px;
+  height: 20px;
+  background: #ddd;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-profile {
+  width: 50px;
+  height: 50px;
+  background: #ddd;
+  border-radius: 50%;
+}
+
+.hamburger-btn {
+  display: none;
+  font-size: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* --- 3. Banner & Overlay --- */
+.banner-section { margin: 20px 0; }
+
+.banner-img-wrapper {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.full-banner { width: 100%; display: block; }
+
+.banner-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  height: 60px;
+  padding: 0 25px;
+  display: flex;
+  align-items: center;
+  border-radius: 0 0 15px 15px;
+}
+
+.banner-overlay-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 20px;
+}
+
+.banner-title {
+  color: #F26522;
+  font-weight: bold;
+  margin: 0;
+  font-size: 16px;
+  flex: 1;
+  min-width: 0;
+  max-width: 44%;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-all;
+}
+
+.banner-meta {
+  display: flex;
+  gap: 15px;
+  color: #ffffff;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.banner-meta span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.banner-meta img { width: 18px; height: auto; }
+
+/* --- 4. Section Layouts --- */
+.section { margin-bottom: 40px; }
+.section-title { font-size: 22px; margin-bottom: 20px; }
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+
+.view-toggle { display: flex; align-items: center; gap: 10px; }
+.view-toggle button { background: none; border: none; cursor: pointer; padding: 5px; opacity: 0.5; transition: opacity 0.2s ease;}
+.view-toggle button.active { opacity: 1; }
+.view-toggle button img {
+  width: 24px;
+  height: auto;
+  display: block;
+}
+
+/* ขีดกลางที่คุณต้องการ */
+.divider-small {
+  width: 1px;
+  height: 20px;
+  background-color: #ddd;
+  margin: 0 5px;
+}
+/* Most Viewer Layout (จัดกลาง) */
+.most-viewer-grid {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.most-viewer-grid .custom-card {
+  width: 100%;
+  max-width: 500px;
+  flex-shrink: 0;
+}
+
+/* Newest Layouts */
+.newest-container.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.newest-container.list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.newest-container.list .custom-card {
+  display: flex;
+  flex-direction: row;
+}
+
+.newest-container.list .card-img-wrapper {
+  width: 300px;
+  flex-shrink: 0;
+}
+
+/* --- 5. Card Components --- */
+.custom-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eee;
+  padding: 12px; 
+  
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease;
+}
+
+.card-img-wrapper { position: relative; }
+.card-img-wrapper img { width: 100%; height: 200px; object-fit: cover;border-radius: 12px; 
+  overflow: hidden; }
+.card-image-overlay { position: absolute; bottom: 0; width: 100%; background: rgba(0, 0, 0, 0.8); padding: 10px 15px; }
+
+.overlay-title {
+  color: #F26522;
+  font-weight: bold;
+  font-size: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-body { padding: 15px; }
+
+.card-title-newest {
+  color: #F26522;
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+/* Logic: จำกัดข้อความเฉพาะ Grid View */
+.newest-container.grid .card-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  flex:1;
+  overflow: hidden;
+}
+
+/* Logic: แสดงทั้งหมดใน List View */
+.newest-container.list .card-text {
+  font-size: 18px;
+  display: block;
+  overflow: visible;
+}
+
+.card-text {
+  font-size: 18px;
+  color: #666;
+  margin-bottom: 12px;
+  display: -webkit-box;
+  flex:1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-info { display: flex; gap: 15px; margin-bottom: 15px; }
+.card-info span { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #666; }
+.card-info img { width: 16px; }
+
+.tag-btn { background: #333; color: #fff; border: none; padding: 5px 12px; border-radius: 6px; font-size: 12px; }
+
+/* 1. สำหรับหน้าจอ Tablet (601px - 1024px) */
+@media (min-width: 601px) and (max-width: 1024px) {
+  
+  /* ให้ Most Viewer ขยายเต็มความกว้าง */
+  .most-viewer-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .most-viewer-grid .custom-card {
+    max-width: 100%; 
+    width: 100%;
+  }
+
+  /* ปรับรูปใน Most Viewer ให้สูงขึ้นหน่อยจะได้ดู "เต็ม" */
+  .most-viewer-grid .card-img-wrapper img {
+    height: 100%; 
+  }
+
+  /* จำกัดข้อความใน Most Viewer สำหรับ Tablet (แสดงแค่ 2-3 บรรทัด) */
+  .most-viewer-grid .card-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* จำกัดไว้ที่ 2 บรรทัด */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 16px;
+  }
+
+  /* ให้ Newest แสดง 2 คอลัมน์ */
+  .newest-container.grid {
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 20px;
+  }
+  .header-flex {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .search-box {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center; /* จัดไอคอนไว้กลางวงกลม */
+  }
+
+  .search-box input {
+    display: none; /* ซ่อนแถบยาวให้เหลือแค่ไอคอน */
+  }
+
+  .search-icon {
+    width: 18px;
+  }
+}
+/* 2. ส่วนของ Search Box (วงกลม) - แก้ไขปิดวงเล็บให้ถูกต้อง */
+@media (max-width: 1024px) {
+  .search-box {
+    background: #ffffff;
+    border: 1px solid #eee;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .search-box input { display: none; }
+  .search-icon { width: 50px; height: auto; }
+} 
+
+@media (max-width: 600px) {
+
+  .header-flex {
+    display: flex; 
+    flex-wrap: wrap; 
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+  }
+
+  .header-left { 
+    display: contents; 
+  }
+
+  .main-logo { 
+    order: 1; 
+    height: 35px;
+    display: flex;
+    align-items: center;
+  }
+
+
+  .search-box {
+    order: 2; 
+    margin-left: auto; 
+    margin-right: 10px; 
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+  }
+  .search-box input { display: none; } 
+  .header-right { 
+    order: 3; 
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  
+  .nav-links {
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  margin-top: 15px;
+  border-top: 1px solid #eee;
+  padding-top: 15px;
+  gap: 20px;
+}
+
+.nav-links.open {
+  display: flex;
+}
+
+  .nav-btn {
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  .hamburger-btn {
+    display: block; 
+  }
+  .most-viewer-grid {
+    padding: 0 5px;
+  }
+  .most-viewer-grid .custom-card {
+    max-width: 100%;
+    margin-bottom: 20px;
+  }
+  .most-viewer-grid .card-img-wrapper img {
+    height: 220px;
+  }
+
+  .newest-container.grid {
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 12px;
+    padding: 0 5px;
+  }
+
+  .newest-container.list .custom-card {
+    flex-direction: column; 
+    gap: 12px;
+    padding: 10px;
+  }
+
+  .newest-container.list .card-img-wrapper {
+    width: 100%;
+    height: 200px;
+    flex-shrink: 0;
+  }
+
+  .newest-container.list .card-img-wrapper img {
+    height: 100%;
+    width: 100%;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  .newest-container.list .card-body {
+    padding: 5px 0 0 0;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+
+  .card-title-newest {
+    font-size: 15px;
+    line-height: 1.3;
+    -webkit-line-clamp: 2; 
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 5px;
+  }
+  .card-text {
+    font-size: 13px;
+    line-height: 1.4;
+    -webkit-line-clamp: 3;
+    margin-bottom: 8px;
+  }
+  .card-info {
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .card-info span {
+    font-size: 11px;
+  }
+  .tag-btn {
+    align-self: flex-start;
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+
+  .banner-section {
+    margin: 10px -20px; 
+    width: calc(100% + 40px); 
+  }
+  
+  .banner-img-wrapper {
+    border-radius: 0; 
+    height: 250px; 
+    position: relative; /* เพื่อให้ overlay ยึดตำแหน่งได้ถูกต้อง */
+    overflow: hidden;
+  }
+
+  .full-banner {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .banner-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    min-height: 70px; /* กำหนดความสูงขั้นต่ำของแถบ */
+    padding: 10px 15px;
+    background: rgba(0, 0, 0, 0.85); /* เปลี่ยนเป็นสีดำทึบ 85% เพื่อให้ข้อความชัดเจน */
+    display: flex;
+    align-items: center;
+    z-index: 10;
+  }
+
+  .banner-overlay-content {
+    display: flex;
+    flex-direction: column; /* จัดวางแบบแนวตั้งในมือถือ */
+    align-items: flex-start;
+    gap: 4px;
+    width: 100%;
+  }
+
+  .banner-title {
+    max-width: 100%;
+    font-size: 14px;
+    color: #F26522; /* สีส้มตาม Design */
+    font-weight: bold;
+    display: -webkit-box;
+    -webkit-line-clamp: 1; /* จำกัด 2 บรรทัด */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .banner-meta {
+    display: flex;
+    gap: 12px;
+    color: #ffffff; /* ตัวอักษรสีขาว */
+    font-size: 11px;
+  }
+
+  .banner-meta span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .banner-meta img {
+    width: 12px;
+    height: auto;
+  }
+}
+
+.load-more-container {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0 60px 0;
+  text-align: center;
+}
+
+.btn-load-more {
+  background-color: #ffffff;
+  color: #333;
+  border: none;
+  padding: 12px 60px;
+  font-size: 16px;
+  font-family: 'Kanit', sans-serif;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.btn-load-more:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Footer */
+.footer {
+  background-color: #333333;
+  color: #cccccc;
+  text-align: center;
+  padding: 20px 0;
+  width: 100%;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer a {
+  color: #cccccc;
+  text-decoration: underline; /* ขีดเส้นใต้ SEDA ตามรูป */
+}
