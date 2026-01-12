@@ -22,7 +22,7 @@ body::after {
   width: 100%;
   height: 100%;
   z-index: -1; 
-  pointer-events: none; /* เพื่อไม่ให้ขวางการคลิกปุ่มต่างๆ ในหน้าเว็บ */
+  pointer-events: none; 
 }
 .container {
   max-width: 1100px;
@@ -30,7 +30,7 @@ body::after {
   padding: 0 20px;
 }
 
-/* --- 2. Header --- */
+
 .header-main {
   background: #fff;
   border-bottom: 1px solid #eee;
@@ -81,7 +81,7 @@ body::after {
   gap: 15px;
 }
 .nav-btn:hover {
-  color: #000 !important; /* เปลี่ยนเป็นสีดำสนิทเมื่อ hover */
+  color: #000 !important; 
 }
 .nav-btn {
   background: none;
@@ -118,7 +118,7 @@ body::after {
   cursor: pointer;
 }
 
-/* --- 3. Banner & Overlay --- */
+
 .banner-section { margin: 20px 0; }
 
 .banner-img-wrapper {
@@ -182,7 +182,7 @@ body::after {
 
 .banner-meta img { width: 18px; height: auto; }
 
-/* --- 4. Section Layouts --- */
+
 .section { margin-bottom: 40px; }
 .section-title { font-size: 22px; margin-bottom: 20px; }
 .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
@@ -196,14 +196,12 @@ body::after {
   display: block;
 }
 
-/* ขีดกลางที่คุณต้องการ */
 .divider-small {
   width: 1px;
   height: 20px;
   background-color: #ddd;
   margin: 0 5px;
 }
-/* Most Viewer Layout (จัดกลาง) */
 .most-viewer-grid {
   display: flex;
   justify-content: center;
@@ -218,7 +216,7 @@ body::after {
   flex-shrink: 0;
 }
 
-/* Newest Layouts */
+
 .newest-container.grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -241,7 +239,7 @@ body::after {
   flex-shrink: 0;
 }
 
-/* --- 5. Card Components --- */
+
 .custom-card {
   background: #fff;
   border-radius: 16px;
@@ -281,7 +279,6 @@ body::after {
   line-height: 1.4;
 }
 
-/* Logic: จำกัดข้อความเฉพาะ Grid View */
 .newest-container.grid .card-text {
   display: -webkit-box;
   -webkit-line-clamp: 4;
@@ -290,7 +287,6 @@ body::after {
   overflow: hidden;
 }
 
-/* Logic: แสดงทั้งหมดใน List View */
 .newest-container.list .card-text {
   font-size: 18px;
   display: block;
@@ -313,10 +309,9 @@ body::after {
 
 .tag-btn { background: #333; color: #fff; border: none; padding: 5px 12px; border-radius: 6px; font-size: 12px; }
 
-/* 1. สำหรับหน้าจอ Tablet (601px - 1024px) */
 @media (min-width: 601px) and (max-width: 1024px) {
   
-  /* ให้ Most Viewer ขยายเต็มความกว้าง */
+
   .most-viewer-grid {
     display: flex;
     flex-direction: column;
@@ -329,7 +324,6 @@ body::after {
     width: 100%;
   }
 
-  /* ปรับรูปใน Most Viewer ให้สูงขึ้นหน่อยจะได้ดู "เต็ม" */
   .most-viewer-grid .card-img-wrapper img {
     height: 100%; 
   }
@@ -343,7 +337,7 @@ body::after {
     font-size: 16px;
   }
 
-  /* ให้ Newest แสดง 2 คอลัมน์ */
+  
   .newest-container.grid {
     grid-template-columns: repeat(2, 1fr); 
     gap: 20px;
@@ -540,7 +534,7 @@ body::after {
   .banner-img-wrapper {
     border-radius: 0; 
     height: 250px; 
-    position: relative; /* เพื่อให้ overlay ยึดตำแหน่งได้ถูกต้อง */
+    position: relative; 
     overflow: hidden;
   }
 
@@ -556,9 +550,9 @@ body::after {
     left: 0;
     width: 100%;
     height: auto;
-    min-height: 70px; /* กำหนดความสูงขั้นต่ำของแถบ */
+    min-height: 70px; 
     padding: 10px 15px;
-    background: rgba(0, 0, 0, 0.85); /* เปลี่ยนเป็นสีดำทึบ 85% เพื่อให้ข้อความชัดเจน */
+    background: rgba(0, 0, 0, 0.85);
     display: flex;
     align-items: center;
     z-index: 10;
@@ -566,7 +560,7 @@ body::after {
 
   .banner-overlay-content {
     display: flex;
-    flex-direction: column; /* จัดวางแบบแนวตั้งในมือถือ */
+    flex-direction: column; 
     align-items: flex-start;
     gap: 4px;
     width: 100%;
@@ -575,10 +569,10 @@ body::after {
   .banner-title {
     max-width: 100%;
     font-size: 14px;
-    color: #F26522; /* สีส้มตาม Design */
+    color: #F26522; 
     font-weight: bold;
     display: -webkit-box;
-    -webkit-line-clamp: 1; /* จำกัด 2 บรรทัด */
+    -webkit-line-clamp: 1; 
     -webkit-box-orient: vertical;
     overflow: hidden;
     margin: 0;
@@ -588,7 +582,7 @@ body::after {
   .banner-meta {
     display: flex;
     gap: 12px;
-    color: #ffffff; /* ตัวอักษรสีขาว */
+    color: #ffffff; 
     font-size: 11px;
   }
 
@@ -644,5 +638,5 @@ body::after {
 
 .footer a {
   color: #cccccc;
-  text-decoration: underline; /* ขีดเส้นใต้ SEDA ตามรูป */
+  text-decoration: underline; 
 }

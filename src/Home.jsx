@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react"; // เพิ่ม useEffect ที่นี่
+import React, { useState, useEffect } from "react"; 
 import "./Home.css";
 import Header from "./components/Header";
 import Banner from "./components/Banner";
@@ -7,7 +7,7 @@ import { bannerData, mostViewerList, newestList } from "./data/mockData";
 
 function Home() {
   const [viewMode, setViewMode] = useState("grid");
-  // ใช้ State เก็บสถานะว่าเป็น Mobile/Tablet หรือไม่ เพื่อให้ UI อัปเดตเมื่อ resize
+
   const [isMobileTablet, setIsMobileTablet] = useState(window.innerWidth <= 1024);
   const [visibleCount, setVisibleCount] = useState(window.innerWidth <= 1024 ? 2 : newestList.length);
 
@@ -16,11 +16,10 @@ function Home() {
       const mobileStatus = window.innerWidth <= 1024;
       setIsMobileTablet(mobileStatus);
       
-      // เมื่อกลับไปหน้า Desktop ให้แสดงข้อมูลทั้งหมดทันที
+
       if (!mobileStatus) {
         setVisibleCount(newestList.length);
       } else {
-        // หากย่อจอลงมา Mobile ให้กลับมาแสดงแค่ 2 ใบเริ่มต้น (ถ้าเดิมแสดงทั้งหมดอยู่)
         if (visibleCount > 2) {
           setVisibleCount(2);
         }
@@ -32,18 +31,14 @@ function Home() {
   }, [visibleCount]);
 
   const handleLoadMore = () => {
-    // ทำงานเฉพาะโหมด Mobile/Tablet เท่านั้น
     if (isMobileTablet) {
       if (visibleCount >= newestList.length) {
-        // เมื่อแสดงครบแล้ว ให้หุบกลับเหลือ 2 ใบ (แสดงน้อยลง)
         setVisibleCount(2);
         document.getElementById("newest-section")?.scrollIntoView({ behavior: 'smooth' });
       } else {
-        // เพิ่มจำนวนการแสดงผลทีละ 3 ใบ (ดูเพิ่มเติม)
         setVisibleCount(prev => prev + 3);
       }
     }
-    // บน Desktop ปุ่มจะแสดงแต่กดแล้วจะไม่เกิดผลใดๆ เพราะค่าถูกล็อกไว้ที่ newestList.length
   };
 
   return (
@@ -52,7 +47,6 @@ function Home() {
       <main className="container">
         <Banner data={bannerData} />
         
-        {/* Most Viewer Section */}
         <section className="section">
           <h2 className="section-title">Most Viewer</h2>
           <div className="most-viewer-grid">
